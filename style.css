@@ -85,6 +85,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 nav.links { display: flex; gap: 4px; flex-wrap: wrap; font-size: .95rem; }
 nav.links a { text-decoration: none; color: var(--mk-color-text-muted); padding: 6px 12px; border-radius: 999px; transition: background-color .2s, color .2s; }
 nav.links a:hover { background: var(--mk-color-surface-accent); color: var(--mk-color-text-accent); }
+nav.links a.nav-free { color: var(--mk-color-text-accent); font-weight: 700; border: 1px solid var(--mk-color-accent-soft); }
 nav.links a[aria-current="page"] { background: var(--mk-color-surface-accent); color: var(--mk-color-text-accent); font-weight: 600; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; transform-origin: 0 50%; scale: 0 1;
   background: linear-gradient(90deg, var(--mk-color-brand), var(--mk-color-highlight)); }
@@ -408,7 +409,9 @@ details p { margin: 10px 0 0; }
 }
 @media (max-width: 760px) {
   :root { --div-h: 30px; }
-  nav.links a[href$="warunki/"] { display: none; } /* Warunki są w stopce; nawigacja mieści się w jednym wierszu */
+  nav.links a[href$="warunki/"], nav.links a[href$="polityka-prywatnosci/"] { display: none; } /* Warunki i Prywatność są w stopce; na typowym telefonie nawigacja mieści się w jednym wierszu */
+  nav.links { gap: 2px; font-size: .88rem; }
+  nav.links a { padding: 6px 8px; white-space: nowrap; }
   /* przełącznik motywu obok logo, linki w wierszu pod spodem */
   .top-end { display: contents; }
   .theme-toggle { order: 1; }
