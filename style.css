@@ -328,6 +328,25 @@ article.doc h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--mk-color-t
 article.doc p, article.doc li { overflow-wrap: anywhere; }
 article.doc ul { padding-left: 1.25rem; }
 .meta { color: var(--mk-color-text-muted); margin-top: 0; }
+
+/* ---------- Odbiór kodu promocyjnego (zadarmo/) ---------- */
+.claim .lead { font-size: 1.1rem; color: var(--c-muted); }
+.claim-steps { padding-left: 1.25rem; margin: 16px 0 24px; }
+.claim-steps li { margin: 6px 0; }
+.claim-box { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 20px; padding: 24px; box-shadow: var(--mk-shadow-sm); }
+.claim-box button.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.claim-box button.btn:disabled { opacity: .6; cursor: progress; translate: none; }
+.claim-turnstile { margin-top: 16px; }
+.claim-turnstile:empty { margin: 0; }
+.claim-label { margin: 0 0 6px; color: var(--c-muted); font-size: .9rem; }
+.claim-code { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 18px; }
+.claim-code code { font-size: 1.25rem; font-weight: 700; letter-spacing: .04em; padding: 10px 14px; border-radius: 12px; overflow-wrap: anywhere;
+  background: var(--c-ico-bg); color: var(--c-accent); border: 1px dashed var(--mk-color-accent-soft); user-select: all; }
+.claim-copy { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--c-accent); border: 1px solid var(--mk-color-accent); }
+.claim-copy:hover { background: var(--c-ico-bg); }
+.claim-info { margin: 16px 0 0; font-weight: 600; }
+.claim-info:empty { display: none; }
 details { background: var(--mk-color-surface); border: 1px solid var(--mk-color-border); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
 details summary { cursor: pointer; font-weight: 600; }
 details p { margin: 10px 0 0; }
