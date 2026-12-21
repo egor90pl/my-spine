@@ -80,7 +80,8 @@
   });
 
   // Turnstile (Cloudflare): sprawdza, że przycisk naciska człowiek, a nie automat.
-  var token = '', widget = null, waiting = false, timer = null;
+  var token = '', widget = null, waiting = false, timer = null, interactive = false;
+  var TICK = 'Zaznacz pole poniżej, żeby potwierdzić, że nie jesteś robotem.';
   function stopWaiting(message) {
     clearTimeout(timer);
     if (!waiting) return;
@@ -90,8 +91,13 @@
     if (!window.turnstile || !result.hidden) return;
     widget = window.turnstile.render('#kod-turnstile', {
       sitekey: sitekey, language: 'pl', appearance: 'interaction-only',
-      callback: function (t) { token = t; if (waiting) { waiting = false; clearTimeout(timer); claim(); } },
+      callback: function (t) { token = t; interactive = false; if (waiting) { waiting = false; clearTimeout(timer); claim(); } },
       'expired-callback': function () { token = ''; },
+      'before-interactive-callback': function () {
+        interactive = true;
+        clearTimeout(timer);
+        if (waiting) say(TICK);
+      },
       'timeout-callback': function () { token = ''; stopWaiting(MESSAGES.bot); },
       'error-callback': function () { token = ''; stopWaiting(MESSAGES.bot); return true; }
     });
@@ -103,8 +109,8 @@
     if (token) return claim();
     if (!window.turnstile) { button.disabled = false; return say(MESSAGES.bot); }
     waiting = true;
+    if (interactive) return say(TICK);
     say('Sprawdzamy połączenie, to potrwa chwilę.');
-    if (widget !== null) { try { window.turnstile.reset(widget); } catch (e) { /* widżet w trakcie pracy */ } }
     timer = setTimeout(function () { stopWaiting(MESSAGES.bot); }, 20000);
   });
 
